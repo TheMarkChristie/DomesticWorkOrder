@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="Proximo3" constructor="DomesticWorkOrder" version="0.0.1" display-name-key="Domestic Work Order" description-key="Guided domestic/commercial customer, service account and functional location handler for Work Orders" control-type="virtual" >
+    <external-service-usage enabled="false">
+    </external-service-usage>
+
+    <!-- Primary bound field: the control is placed on prx3_customertype (0=Commercial, 1=Domestic) -->
+    <property name="customerType" display-name-key="Customer Type" description-key="prx3_customertype (0=Commercial, 1=Domestic)" of-type="OptionSet" usage="bound" required="true" />
+
+    <!-- Related Work Order lookups the panel reads and writes. Mapped to columns when the control is configured on the form. -->
+    <property name="domesticContact" display-name-key="Domestic Contact" description-key="prx3_domesticcontactid" of-type="Lookup.Simple" usage="bound" required="false" />
+    <property name="serviceAccount" display-name-key="Service Account" description-key="msdyn_serviceaccount" of-type="Lookup.Simple" usage="bound" required="false" />
+    <property name="billingAccount" display-name-key="Billing Account" description-key="msdyn_billingaccount" of-type="Lookup.Simple" usage="bound" required="false" />
+    <property name="functionalLocation" display-name-key="Functional Location" description-key="msdyn_functionallocation" of-type="Lookup.Simple" usage="bound" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/DomesticWorkOrder.1033.resx" version="1.0.0" />
+    </resources>
+
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+    </feature-usage>
+  </control>
+</manifest>
